@@ -9,10 +9,13 @@
 <meta property="og:description" content="Toque para falar com a gente no WhatsApp">
 </head>
 <body style="background:#0a0c0a;color:#fff;font-family:sans-serif;text-align:center;padding-top:40vh">
-<!-- Link curto das ofertas do Grupo VIP: /vip/?p=iPhone+15+128GB+Azul abre o WhatsApp da loja com a mensagem pronta -->
+<!-- Link curto das ofertas do Grupo VIP: /v/15-128gb-azul (ou /vip/?p=iPhone+15+128GB+Azul) abre o WhatsApp da loja com a mensagem pronta -->
 <a id="a" style="color:#8ed641">Abrir o WhatsApp</a>
 <script>
-  const p = new URLSearchParams(location.search).get('p');
+  // /v/15-pro-128gb-azul -> "iPhone 15 Pro 128GB Azul"
+  const slug = location.pathname.startsWith('/v/') ? decodeURIComponent(location.pathname.slice(3).replace(/\/$/, '')) : '';
+  const nome = s => 'iPhone ' + s.split('-').map(w => /^\d+(gb|tb)$/i.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).join(' ');
+  const p = new URLSearchParams(location.search).get('p') || (slug && nome(slug));
   const msg = 'Olá, vim do Grupo VIP e queria saber da promoção' + (p ? ' do ' + p : '');
   const url = 'https://wa.me/5512978132252?text=' + encodeURIComponent(msg);
   document.getElementById('a').href = url;
